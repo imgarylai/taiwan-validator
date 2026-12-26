@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/imgarylai/taiwan-validator/compare/v1.2.0...v1.2.1) (2026-12-26)
+
+### Bug Fixes
+
+- **landline:** accept 7-digit numbers of Nantou and Changhua ([bb2a65b](https://github.com/imgarylai/taiwan-validator/commit/bb2a65b87f744c7b01acfe14f31022df1eafb800))
+
 # [1.2.0](https://github.com/imgarylai/taiwan-validator/compare/v1.1.0...v1.2.0) (2026-06-12)
 
 ### Features
