@@ -8,17 +8,25 @@ describe("validateBusinessNumber", () => {
       expect(validateBusinessNumber("04595257").isValid).toBe(true);
     });
 
-    test("should validate business numbers with 7th digit = 7 (special case)", () => {
-      // When 7th digit is 7, sum % 10 can be 0 or 1
-      expect(validateBusinessNumber("12345676").isValid).toBe(true);
-      expect(validateBusinessNumber("12345677").isValid).toBe(true);
-    });
+    // Worked examples of the Ministry of Finance
+    test.each(["04595257", "04595252", "10458575", "10458574", "10458570"])(
+      "should validate the official example %s",
+      (number) => {
+        expect(validateBusinessNumber(number).isValid).toBe(true);
+      },
+    );
   });
 
   describe("Invalid Business Numbers", () => {
     test("should reject invalid business numbers", () => {
-      expect(validateBusinessNumber("12345670").isValid).toBe(false); // Wrong checksum
-      expect(validateBusinessNumber("12345671").isValid).toBe(false); // Wrong checksum
+      expect(validateBusinessNumber("04595253").isValid).toBe(false); // Wrong checksum
+      expect(validateBusinessNumber("04595256").isValid).toBe(false); // Wrong checksum
+    });
+
+    test("should reject a wrong checksum when the 7th digit is 7", () => {
+      expect(validateBusinessNumber("10458571").isValid).toBe(false);
+      expect(validateBusinessNumber("10458576").isValid).toBe(false);
+      expect(validateBusinessNumber("12345677").isValid).toBe(false);
     });
 
     test("should reject incorrect length", () => {
@@ -51,7 +59,7 @@ describe("validateBusinessNumber", () => {
       expect(result1.isValid).toBe(false);
       expect(result1.message).toBe("統一編號必須為8位數字");
 
-      const result2 = validateBusinessNumber("12345670");
+      const result2 = validateBusinessNumber("04595253");
       expect(result2.isValid).toBe(false);
       expect(result2.message).toBe("統一編號檢查碼錯誤");
 
