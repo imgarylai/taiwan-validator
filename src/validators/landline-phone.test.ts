@@ -15,6 +15,16 @@ describe("validateLandlinePhone", () => {
     expect(validateLandlinePhone("0836-12345").isValid).toBe(true); // 4-digit area code + 5-digit local
   });
 
+  test("should tell Nantou and Changhua from Taichung", () => {
+    expect(validateLandlinePhone("049-212-3456").isValid).toBe(true); // Nantou: 7-digit local
+    expect(validateLandlinePhone("049-123456").isValid).toBe(false);
+    expect(validateLandlinePhone("04-712-3456").isValid).toBe(true); // Changhua: 7-digit local
+    expect(validateLandlinePhone("04-812-3456").isValid).toBe(true);
+    expect(validateLandlinePhone("04-7123-4567").isValid).toBe(false);
+    expect(validateLandlinePhone("04-2312-3456").isValid).toBe(true); // Taichung: 8-digit local
+    expect(validateLandlinePhone("04-231-2345").isValid).toBe(false);
+  });
+
   test("should reject numbers with wrong lengths for the specific area code", () => {
     expect(validateLandlinePhone("02-123-4567").isValid).toBe(false); // 02 requires 10 digits, this is 9
     expect(validateLandlinePhone("03-1234-5678").isValid).toBe(false); // 03 requires 9 digits, this is 10
