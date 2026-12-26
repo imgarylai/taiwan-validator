@@ -1,3 +1,9 @@
+## [1.2.2](https://github.com/imgarylai/taiwan-validator/compare/v1.2.1...v1.2.2) (2026-12-26)
+
+### Bug Fixes
+
+- **business-number:** follow the revised checksum rule of the Ministry of Finance ([c6561a8](https://github.com/imgarylai/taiwan-validator/commit/c6561a8342d61746e0165cc718932967f9e9dfc7))
+
 ## [1.2.1](https://github.com/imgarylai/taiwan-validator/compare/v1.2.0...v1.2.1) (2026-12-26)
 
 ### Bug Fixes
